@@ -47,4 +47,9 @@ public class Cell {
     public boolean canBuildDome() {
         return towerHeight == 3 && !hasDome;  // Valid if tower is level 3 and no dome exists
     }
+
+    // Add hasDome method to check if a dome is present
+    public boolean hasDome() {
+        return hasDome;
+    }
 }

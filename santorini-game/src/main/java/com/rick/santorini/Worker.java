@@ -3,10 +3,18 @@ package com.rick.santorini;
 public class Worker {
     private int row;
     private int col;
+    private Player player;
+
     public Worker(Player player, int row, int col) {
+        this.player = player;
         this.row = row;
         this.col = col;
     }
+
+    public Player getPlayer(){
+        return player;
+    }
+
 
     public int getRow() {
         return row;
