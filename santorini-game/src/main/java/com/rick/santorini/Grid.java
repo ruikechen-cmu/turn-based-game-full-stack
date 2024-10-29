@@ -80,6 +80,11 @@ public class Grid {
             return false;
         }
 
+        // Check if the target cell has a dome
+        if (cells[newRow][newCol].hasDome()) {
+            return false; 
+        }
+
         // Check if the height difference is greater than 1
         if (cells[newRow][newCol].getTowerHeight() - cells[currentRow][currentCol].getTowerHeight() > 1) {
             return false;
@@ -96,6 +101,11 @@ public boolean isValidBuild(Player currentPlayer, Worker worker, int buildRow, i
     // Active player/action check: Ensure the worker belongs to the current player
     if (!worker.getPlayer().equals(currentPlayer)) {
         return false;
+    }
+
+    // Check if the build is in the same cell as the worker
+    if (buildRow == currentRow && buildCol == currentCol) {
+        return false;  // Cannot build in the same cell as the worker
     }
 
     // Distance check: Ensure the target cell is within one step of the worker's current position
