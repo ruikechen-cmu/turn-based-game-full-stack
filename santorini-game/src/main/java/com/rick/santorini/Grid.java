@@ -93,39 +93,39 @@ public class Grid {
         return true;
     }
 
-// Check if building a block is valid
-public boolean isValidBuild(Player currentPlayer, Worker worker, int buildRow, int buildCol) {
-    int currentRow = worker.getRow();
-    int currentCol = worker.getCol();
+    // Check if building a block is valid
+    public boolean isValidBuild(Player currentPlayer, Worker worker, int buildRow, int buildCol) {
+        int currentRow = worker.getRow();
+        int currentCol = worker.getCol();
 
-    // Active player/action check: Ensure the worker belongs to the current player
-    if (!worker.getPlayer().equals(currentPlayer)) {
-        return false;
+        // Active player/action check: Ensure the worker belongs to the current player
+        if (!worker.getPlayer().equals(currentPlayer)) {
+            return false;
+        }
+
+        // Check if the build is in the same cell as the worker
+        if (buildRow == currentRow && buildCol == currentCol) {
+            return false;  // Cannot build in the same cell as the worker
+        }
+
+        // Distance check: Ensure the target cell is within one step of the worker's current position
+        if (Math.abs(buildRow - currentRow) > 1 || Math.abs(buildCol - currentCol) > 1) {
+            return false;
+        }
+
+        // Occupied check: Ensure the target cell is not occupied by a worker or a dome
+        Cell targetCell = cells[buildRow][buildCol];
+        if (targetCell.getWorker() != null || targetCell.hasDome()) {
+            return false;
+        }
+
+        // Check if the tower height exceeds level 3 (i.e., already has a dome)
+        if (targetCell.getTowerHeight() >= 4) {
+            return false;
+        }
+
+        return true;
     }
-
-    // Check if the build is in the same cell as the worker
-    if (buildRow == currentRow && buildCol == currentCol) {
-        return false;  // Cannot build in the same cell as the worker
-    }
-
-    // Distance check: Ensure the target cell is within one step of the worker's current position
-    if (Math.abs(buildRow - currentRow) > 1 || Math.abs(buildCol - currentCol) > 1) {
-        return false;
-    }
-
-    // Occupied check: Ensure the target cell is not occupied by a worker or a dome
-    Cell targetCell = cells[buildRow][buildCol];
-    if (targetCell.getWorker() != null || targetCell.hasDome()) {
-        return false;
-    }
-
-    // Check if the tower height exceeds level 3 (i.e., already has a dome)
-    if (targetCell.getTowerHeight() >= 4) {
-        return false;
-    }
-
-    return true;
-}
 
 
     public Cell getCell(int row, int col) {

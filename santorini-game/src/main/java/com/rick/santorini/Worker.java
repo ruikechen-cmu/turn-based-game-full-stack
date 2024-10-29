@@ -15,7 +15,6 @@ public class Worker {
         return player;
     }
 
-
     public int getRow() {
         return row;
     }
