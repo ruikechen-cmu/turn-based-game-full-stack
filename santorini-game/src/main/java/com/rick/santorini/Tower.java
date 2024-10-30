@@ -1,3 +1,7 @@
+/**
+ * The Tower class represents a tower in the Santorini game.
+ * A tower can have up to 3 blocks, and an optional dome can be added on top of a fully built tower.
+ */
 package com.rick.santorini;
 
 import java.util.ArrayList;
@@ -7,26 +11,42 @@ public class Tower {
     private List<Block> blocks; // A list to store up to 3 blocks
     private Dome dome; // The optional dome
 
+    /**
+     * Constructs a new Tower with an empty list of blocks and no dome.
+     */
     public Tower() {
         blocks = new ArrayList<>();
-        dome = null; // No dome initially
+        dome = null;
     }
 
-    // Add a block to the tower, up to 3 blocks
+    /**
+     * Adds a block to the tower if the tower height is less than 3.
+     *
+     * @return true if the block is successfully added; false if the tower already has 3 blocks.
+     */
     public boolean addBlock() {
         if (blocks.size() < 3) {
             blocks.add(new Block());
             return true;
         }
-        return false; // Cannot add more than 3 blocks
+        return false;
     }
 
-    // Check if a dome can be added (only after 3 blocks)
+    /**
+     * Checks if a dome can be added to the tower.
+     * A dome can only be added when the tower has 3 blocks and no dome.
+     *
+     * @return true if a dome can be added; false otherwise.
+     */
     public boolean canAddDome() {
         return blocks.size() == 3 && dome == null;
     }
 
-    // Add a dome to the tower if it has 3 blocks
+    /**
+     * Adds a dome to the tower if it has 3 blocks and no existing dome.
+     *
+     * @return true if the dome is successfully added; false otherwise.
+     */
     public boolean addDome() {
         if (canAddDome()) {
             dome = new Dome();
@@ -35,16 +55,30 @@ public class Tower {
         return false;
     }
 
-    // Get the current height of the tower (number of blocks)
+    /**
+     * Gets the current height of the tower, represented by the number of blocks.
+     *
+     * @return The number of blocks in the tower.
+     */
     public int getHeight() {
         return blocks.size();
     }
 
-    // Check if the tower has a dome
+    /**
+     * Checks if the tower has a dome.
+     *
+     * @return true if the tower has a dome; false otherwise.
+     */
     public boolean hasDome() {
         return dome != null;
     }
 
+    /**
+     * Returns a string representation of the tower, including the number of blocks and whether it has a dome.
+     *
+     * @return A string indicating the current state of the tower.
+     * Example: "Tower with 2 block(s) and a dome"
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

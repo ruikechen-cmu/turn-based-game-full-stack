@@ -1,54 +1,98 @@
+/**
+ * The Cell class represents a single cell in the grid of the Santorini game.
+ * Each cell can contain a worker and a tower that is composed of blocks and/or a dome.
+ */
 package com.rick.santorini;
 
 public class Cell {
     private Worker worker;
-    private Tower tower; // Add a Tower to manage blocks and dome
+    private Tower tower;
 
+    /**
+     * Constructs a new Cell with an empty tower.
+     *
+     * @param row The row position of the cell in the grid.
+     * @param col The column position of the cell in the grid.
+     */
     public Cell(int row, int col) {
-        this.tower = new Tower(); // Initialize with an empty tower
+        this.tower = new Tower();
     }
 
-    // Get the worker on this cell
+    /**
+     * Gets the worker on this cell.
+     *
+     * @return The worker occupying this cell, or null if the cell is unoccupied.
+     */
     public Worker getWorker() {
         return worker;
     }
 
-    // Set a worker on this cell
+    /**
+     * Sets a worker on this cell.
+     *
+     * @param worker The worker to be placed on this cell.
+     */
     public void setWorker(Worker worker) {
         this.worker = worker;
     }
 
-    // Remove the worker from this cell
+    /**
+     * Removes the worker from this cell.
+     */
     public void removeWorker() {
         this.worker = null;
     }
 
-    // Get the tower height on this cell
+    /**
+     * Gets the current tower height of this cell.
+     *
+     * @return The height of the tower in terms of the number of blocks.
+     */
     public int getTowerHeight() {
         return tower.getHeight();
     }
 
-    // Build a block on this cell's tower
+    /**
+     * Builds a block on this cell's tower.
+     *
+     * @return true if the block is successfully added; false if the tower is already at maximum height.
+     */
     public boolean buildBlock() {
         return tower.addBlock();
     }
 
-    // Build a dome on this cell's tower
+    /**
+     * Builds a dome on this cell's tower.
+     *
+     * @return true if the dome is successfully added; false if the dome cannot be added.
+     */
     public boolean buildDome() {
         return tower.addDome();
     }
 
-    // Check if a dome can be built
+    /**
+     * Checks if a dome can be built on this cell's tower.
+     *
+     * @return true if a dome can be added; false otherwise.
+     */
     public boolean canBuildDome() {
         return tower.canAddDome();
     }
 
-    // Check if the tower has a dome
+    /**
+     * Checks if the tower on this cell has a dome.
+     *
+     * @return true if the tower has a dome; false otherwise.
+     */
     public boolean hasDome() {
         return tower.hasDome();
     }
 
-    // Provide a string representation of the cell for debugging
+    /**
+     * Provides a string representation of the cell for debugging purposes.
+     *
+     * @return A string representation of the cell's state, including tower and worker information.
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

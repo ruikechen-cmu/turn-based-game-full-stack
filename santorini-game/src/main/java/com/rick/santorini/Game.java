@@ -1,3 +1,7 @@
+/**
+ * The Game class manages the overall logic of the Santorini game,
+ * including player turns, worker movements, building actions, and victory conditions.
+ */
 package com.rick.santorini;
 
 public class Game {
@@ -8,51 +12,87 @@ public class Game {
     private boolean isGameOver;
     private Player winner;
 
+    /**
+     * Constructs a new Game instance with two players and initializes the grid.
+     * The game starts with Player 1 as the current player.
+     *
+     * @param player1 The first player.
+     * @param player2 The second player.
+     */
     public Game(Player player1, Player player2) {
         this.player1 = player1;
         this.player2 = player2;
-        this.currentPlayer = player1;  // Start with player 1
+        this.currentPlayer = player1;
         this.grid = new Grid();
         this.isGameOver = false;
         this.winner = null;
     }
 
-    // Set initial positions for players' workers
+    /**
+     * Sets the initial positions of players' workers on the grid.
+     *
+     * @param player1Positions An array of coordinates for Player 1's workers.
+     *        The first two elements represent the coordinates (row, col) of the first worker,
+     *        and the next two elements represent the coordinates of the second worker.
+     * @param player2Positions An array of coordinates for Player 2's workers.
+     *        The first two elements represent the coordinates (row, col) of the first worker,
+     *        and the next two elements represent the coordinates of the second worker.
+     */
     public void initPlayers(int[] player1Positions, int[] player2Positions) {
         setInitialWorkerPosition(player1, 0, player1Positions[0], player1Positions[1]);
         setInitialWorkerPosition(player1, 1, player1Positions[2], player1Positions[3]);
-
         setInitialWorkerPosition(player2, 0, player2Positions[0], player2Positions[1]);
         setInitialWorkerPosition(player2, 1, player2Positions[2], player2Positions[3]);
     }
 
-    // Set initial worker position
+    /**
+     * Sets the initial position of a worker on the grid.
+     *
+     * @param player The player to which the worker belongs.
+     * @param workerIndex The index of the worker (0 or 1).
+     * @param row The row position of the worker.
+     * @param col The column position of the worker.
+     */
     private void setInitialWorkerPosition(Player player, int workerIndex, int row, int col) {
         Worker worker = new Worker(player, row, col);
         player.addWorker(worker, workerIndex);
-        grid.getCell(row, col).setWorker(worker); // Place worker on the grid
+        grid.getCell(row, col).setWorker(worker);
     }
 
-    // Attempt to move a worker
+    /**
+     * Attempts to move the specified worker of the current player to a new position.
+     *
+     * @param workerIndex The index of the worker to move (0 or 1).
+     * @param newRow The new row position of the worker.
+     * @param newCol The new column position of the worker.
+     * @return true if the move is valid and successful; false otherwise.
+     */
     public boolean moveWorker(int workerIndex, int newRow, int newCol) {
-        if (isGameOver) return false; // Game already ended
+        if (isGameOver) return false;
 
         Worker worker = currentPlayer.getWorkers()[workerIndex];
         if (grid.isValidMove(currentPlayer, worker, newRow, newCol)) {
             grid.moveWorker(currentPlayer, worker, newRow, newCol);
 
-            // Check victory after moving
+            // Check victory condition after moving
             if (checkVictory()) {
-                endGame(); // End the game if victory is achieved
+                endGame();
             }
             return true;
         }
         return false;
     }
 
-    // Attempt to build
+    /**
+     * Attempts to build a block or dome at the specified location for the current player's worker.
+     *
+     * @param workerIndex The index of the worker performing the build (0 or 1).
+     * @param buildRow The row of the target build location.
+     * @param buildCol The column of the target build location.
+     * @return true if the build is valid and successful; false otherwise.
+     */
     public boolean build(int workerIndex, int buildRow, int buildCol) {
-        if (isGameOver) return false; // Game already ended
+        if (isGameOver) return false;
 
         Worker worker = currentPlayer.getWorkers()[workerIndex];
         if (grid.isValidBuild(currentPlayer, worker, buildRow, buildCol)) {
@@ -62,42 +102,62 @@ public class Game {
         return false;
     }
 
-    // Switch current player
+    /**
+     * Switches the turn to the next player if the game is not over.
+     */
     public void switchPlayer() {
         if (!isGameOver) {
             currentPlayer = (currentPlayer == player1) ? player2 : player1;
         }
     }
 
-    // Check if the current player has won
+    /**
+     * Checks if the current player has won by moving to the third level of a tower.
+     *
+     * @return true if the current player has won; false otherwise.
+     */
     public boolean checkVictory() {
         for (Worker worker : currentPlayer.getWorkers()) {
             int row = worker.getRow();
             int col = worker.getCol();
             if (grid.getCell(row, col).getTowerHeight() == 3) {
-                return true; // Victory condition met
+                return true;
             }
         }
-        return false; // No worker is on the third level
+        return false;
     }
 
-    // End the game and set the winner to the current player
+    /**
+     * Ends the game and sets the winner to the current player.
+     */
     private void endGame() {
         this.isGameOver = true;
-        this.winner = currentPlayer; // Set the winner to the current player
+        this.winner = currentPlayer;
     }
 
-    // Check if the game is over
+    /**
+     * Checks if the game is over.
+     *
+     * @return true if the game is over; false otherwise.
+     */
     public boolean isGameOver() {
         return isGameOver;
     }
 
-    // Get the winner
+    /**
+     * Gets the winner of the game.
+     *
+     * @return The winning player if the game is over; null otherwise.
+     */
     public Player getWinner() {
         return winner;
     }
 
-    // Get the current player
+    /**
+     * Gets the current player.
+     *
+     * @return The current player.
+     */
     public Player getCurrentPlayer() {
         return currentPlayer;
     }
