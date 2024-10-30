@@ -2,54 +2,60 @@ package com.rick.santorini;
 
 public class Cell {
     private Worker worker;
-    private int towerHeight;
-    private boolean hasDome;  // Track if a dome is present
+    private Tower tower; // Add a Tower to manage blocks and dome
 
     public Cell(int row, int col) {
-        this.towerHeight = 0;
-        this.hasDome = false;  // Initialize dome presence
+        this.tower = new Tower(); // Initialize with an empty tower
     }
 
+    // Get the worker on this cell
     public Worker getWorker() {
         return worker;
     }
 
+    // Set a worker on this cell
     public void setWorker(Worker worker) {
         this.worker = worker;
     }
 
+    // Remove the worker from this cell
     public void removeWorker() {
         this.worker = null;
     }
 
+    // Get the tower height on this cell
     public int getTowerHeight() {
-        return towerHeight;
+        return tower.getHeight();
     }
 
-    public void build() {
-        if (towerHeight < 3) {
-            towerHeight++;  // Increase tower height
-        } else {
-            System.out.println("A dome is built on top of the tower!");
-        }
+    // Build a block on this cell's tower
+    public boolean buildBlock() {
+        return tower.addBlock();
     }
 
-    // Method to build a dome on a level-3 tower
-    public void buildDome() {
-        if (towerHeight == 3 && !hasDome) {
-            hasDome = true;  // Mark dome as built
-        } else {
-            System.out.println("Cannot build a dome here!");
-        }
+    // Build a dome on this cell's tower
+    public boolean buildDome() {
+        return tower.addDome();
     }
 
     // Check if a dome can be built
     public boolean canBuildDome() {
-        return towerHeight == 3 && !hasDome;  // Valid if tower is level 3 and no dome exists
+        return tower.canAddDome();
     }
 
-    // Add hasDome method to check if a dome is present
+    // Check if the tower has a dome
     public boolean hasDome() {
-        return hasDome;
+        return tower.hasDome();
+    }
+
+    // Provide a string representation of the cell for debugging
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Cell with ").append(tower);
+        if (worker != null) {
+            sb.append(", occupied by worker");
+        }
+        return sb.toString();
     }
 }

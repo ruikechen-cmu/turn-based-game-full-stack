@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class GridTest {
+public class UnitTest {
     private Grid grid;
     private Player player;
     private Worker worker1;
@@ -46,8 +46,8 @@ public class GridTest {
     @Test
     public void testIsValidMove_InvalidMove_TooHigh() {
         // Target cell is two levels higher than the current cell
-        grid.getCell(0, 1).build();
-        grid.getCell(0, 1).build();  // Now at level 2
+        grid.getCell(0, 1).buildBlock();
+        grid.getCell(0, 1).buildBlock();  // Now at level 2
         assertFalse(grid.isValidMove(player, worker1, 0, 1), 
                     "Worker should not be able to move to a cell more than one level higher");
     }
@@ -55,7 +55,7 @@ public class GridTest {
     @Test
     public void testIsValidMove_ValidClimb() {
         // Target cell is one level higher, valid climb
-        grid.getCell(0, 1).build();  // Now at level 1
+        grid.getCell(0, 1).buildBlock();  // Now at level 1
         assertTrue(grid.isValidMove(player, worker1, 0, 1), 
                    "Worker should be able to move to a cell one level higher");
     }
@@ -63,9 +63,9 @@ public class GridTest {
     @Test
     public void testIsValidMove_CannotMoveToDome() {
         // Target cell has a dome
-        grid.getCell(0, 1).build();
-        grid.getCell(0, 1).build();
-        grid.getCell(0, 1).build();
+        grid.getCell(0, 1).buildBlock();
+        grid.getCell(0, 1).buildBlock();
+        grid.getCell(0, 1).buildBlock();
         grid.getCell(0, 1).buildDome();  // Dome on level 3
         assertFalse(grid.isValidMove(player, worker1, 0, 1), 
                     "Worker should not be able to move to a cell with a dome");
@@ -99,9 +99,9 @@ public class GridTest {
     public void testIsValidBuild_CannotBuildOnDome() {
         // Worker1 tries to build on a cell with a dome
         worker1.setPosition(0, 0);
-        grid.getCell(0, 1).build();
-        grid.getCell(0, 1).build();
-        grid.getCell(0, 1).build();
+        grid.getCell(0, 1).buildBlock();
+        grid.getCell(0, 1).buildBlock();
+        grid.getCell(0, 1).buildBlock();
         grid.getCell(0, 1).buildDome();  // Dome on level 3
         assertFalse(grid.isValidBuild(player, worker1, 0, 1), 
                     "Worker should not be able to build on a cell with a dome");
@@ -111,8 +111,8 @@ public class GridTest {
     public void testIsValidBuild_ValidBuildToLevel3() {
         // Worker1 builds up to level 3 in an adjacent cell
         worker1.setPosition(0, 0);
-        grid.getCell(0, 1).build();  // Level 1
-        grid.getCell(0, 1).build();  // Level 2
+        grid.getCell(0, 1).buildBlock();  // Level 1
+        grid.getCell(0, 1).buildBlock();  // Level 2
         assertTrue(grid.isValidBuild(player, worker1, 0, 1), 
                    "Worker should be able to build to level 3 in an adjacent cell");
     }

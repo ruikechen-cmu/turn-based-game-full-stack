@@ -54,7 +54,7 @@ public class Grid {
                 System.out.println("Cannot build a dome here!");
             }
         } else {
-            targetCell.build();
+            targetCell.buildBlock();
             System.out.println("Block built successfully!");
         }
     }
