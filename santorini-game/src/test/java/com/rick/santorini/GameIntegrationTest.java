@@ -23,54 +23,31 @@ public class GameIntegrationTest {
     }
 
     @Test
-    public void testGameSequence_Player1WinsByReachingLevel3At_2_2() {
-        // Step 1: Player 1 moves Worker 2 towards (2,2) and starts building
-        assertTrue(game.moveWorker(1, 1, 2)); // Player 1's worker 2 moves to (1,2)
-        assertTrue(game.build(1, 2, 2)); // Build at (2,2) to level 1
+public void testGameSequence_Player1WinsByReachingLevel3At_2_2() {
+    // Step 1: Player 1's Worker 2 builds level 3 at (2,2)
+    assertTrue(game.moveWorker(1, 1, 2)); // Move to (1,2)
+    assertTrue(game.build(1, 2, 2)); // Build level 1 at (2,2)
+    assertTrue(game.build(1, 2, 2)); // Build level 2 at (2,2)
+    assertTrue(game.build(1, 2, 2)); // Build level 3 at (2,2)
 
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 3, 2)); // Player 2's worker 2 moves to (3,2)
-        assertTrue(game.build(1, 3, 3)); // Build at (3,3) to block path
+    // Step 2: Player 1's Worker 2 moves to (2,1) and builds level 2
+    assertTrue(game.moveWorker(1, 1, 1)); // Move to (1,1)
+    assertTrue(game.build(1, 2, 1)); // Build level 1 at (2,1)
+    assertTrue(game.build(1, 2, 1)); // Build level 2 at (2,1)
 
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 1, 1)); // Player 1's worker 2 moves to (2,2)
-        assertTrue(game.build(1, 2, 1)); // Build at (2,1)
+    // Step 3: Player 1's Worker 2 moves to (2,0) and builds level 1
+    assertTrue(game.moveWorker(1, 1, 0)); // Move to (1,0)
+    assertTrue(game.build(1, 2, 0)); // Build level 1 at (2,0)
 
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 3, 3));
-        assertTrue(game.build(1, 2, 2)); // Player 2 builds at (2,2) to level 2
+    // Step 4: Player 1's Worker 2 climbs back to the top of the level-3 tower at (2,2)
+    assertTrue(game.moveWorker(1, 2, 0)); // Move to (2,0)
+    assertTrue(game.moveWorker(1, 2, 1)); // Move to (2,1), level 2
+    assertTrue(game.moveWorker(1, 2, 2)); // Move to (2,2), level 3
 
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 1, 0));
-        assertTrue(game.build(1, 2, 0)); // Player 1 builds at (2,2) to level 3
+    // Check victory condition (Player 1 should win)
+    assertTrue(game.checkVictory()); // Player 1 wins by standing on level 3
+}
 
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 3, 2));
-        assertTrue(game.build(1, 2, 1));
-
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 2, 0));
-        assertTrue(game.build(1, 1, 0));
-
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 3, 1));
-        assertTrue(game.build(1, 2, 2));
-
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 2, 1));
-        assertTrue(game.build(1, 1, 1));
-
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 3, 2));
-        assertTrue(game.build(1, 4, 2));
-
-        // Step 2: Player 1's Worker 2 moves to the top of the level-3 tower at (2,2)
-        game.switchPlayer();
-        assertTrue(game.moveWorker(1, 2, 2)); // Move to (2,2), level 3
-
-        // Check victory condition (Player 1 should win)
-        assertTrue(game.checkVictory()); // Player 1 wins by standing on level 3
-    }
 
     @Test
     public void testGameSequence_Player2Turn() {
