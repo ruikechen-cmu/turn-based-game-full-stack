@@ -1,46 +1,40 @@
-/**
- * The Cell class represents a single cell in the grid of the Santorini game.
- * Each cell can contain a worker and a tower that is composed of blocks and/or a dome.
- */
 package com.rick.santorini;
 
+/**
+ * The Cell class represents a single cell in the Santorini game grid.
+ * It manages the state of the tower and whether the cell is occupied by a worker.
+ */
 public class Cell {
-    private Worker worker;
-    private Tower tower;
+    private Tower tower; // The tower associated with this cell
+    private boolean isOccupied; // Indicates if the cell is occupied by a worker
 
     /**
-     * Constructs a new Cell with an empty tower.
+     * Constructs a new Cell with an empty tower and no worker.
      *
      * @param row The row position of the cell in the grid.
      * @param col The column position of the cell in the grid.
      */
     public Cell(int row, int col) {
-        this.tower = new Tower();
+        this.tower = new Tower(); // Initialize with an empty tower
+        this.isOccupied = false; // Initially unoccupied
     }
 
     /**
-     * Gets the worker on this cell.
+     * Checks if the cell is occupied by a worker.
      *
-     * @return The worker occupying this cell, or null if the cell is unoccupied.
+     * @return true if the cell is occupied; false otherwise.
      */
-    public Worker getWorker() {
-        return worker;
+    public boolean isOccupied() {
+        return isOccupied;
     }
 
     /**
-     * Sets a worker on this cell.
+     * Sets the occupied status of the cell.
      *
-     * @param worker The worker to be placed on this cell.
+     * @param occupied true if a worker is present; false otherwise.
      */
-    public void setWorker(Worker worker) {
-        this.worker = worker;
-    }
-
-    /**
-     * Removes the worker from this cell.
-     */
-    public void removeWorker() {
-        this.worker = null;
+    public void setOccupied(boolean occupied) {
+        this.isOccupied = occupied;
     }
 
     /**
@@ -53,25 +47,25 @@ public class Cell {
     }
 
     /**
-     * Builds a block on this cell's tower.
+     * Builds a block on the tower in this cell, if possible.
      *
-     * @return true if the block is successfully added; false if the tower is already at maximum height.
+     * @return true if the block is successfully added; false if the tower is at maximum height.
      */
     public boolean buildBlock() {
         return tower.addBlock();
     }
 
     /**
-     * Builds a dome on this cell's tower.
+     * Builds a dome on the tower in this cell, if possible.
      *
-     * @return true if the dome is successfully added; false if the dome cannot be added.
+     * @return true if the dome is successfully added; false otherwise.
      */
     public boolean buildDome() {
         return tower.addDome();
     }
 
     /**
-     * Checks if a dome can be built on this cell's tower.
+     * Checks if a dome can be built on the tower in this cell.
      *
      * @return true if a dome can be added; false otherwise.
      */
@@ -80,7 +74,7 @@ public class Cell {
     }
 
     /**
-     * Checks if the tower on this cell has a dome.
+     * Checks if the tower in this cell has a dome.
      *
      * @return true if the tower has a dome; false otherwise.
      */
@@ -91,14 +85,16 @@ public class Cell {
     /**
      * Provides a string representation of the cell for debugging purposes.
      *
-     * @return A string representation of the cell's state, including tower and worker information.
+     * @return A string representation of the cell's state, including tower and occupation status.
      */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Cell with ").append(tower);
-        if (worker != null) {
-            sb.append(", occupied by worker");
+        if (isOccupied) {
+            sb.append(", occupied by a worker");
+        } else {
+            sb.append(", unoccupied");
         }
         return sb.toString();
     }

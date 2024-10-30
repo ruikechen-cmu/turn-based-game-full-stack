@@ -8,18 +8,16 @@ public class UnitTest {
     private Grid grid;
     private Player player;
     private Worker worker1;
-    private Worker worker2;
 
     @BeforeEach
     public void setup() {
         grid = new Grid();
         player = new Player("Player A");
         worker1 = new Worker(player, 0, 0);
-        worker2 = new Worker(player, 1, 1);
 
         // Place worker1 and worker2 on the grid
-        grid.getCell(0, 0).setWorker(worker1);
-        grid.getCell(1, 1).setWorker(worker2);
+        grid.getCell(0, 0).setOccupied(true);
+        grid.getCell(1, 1).setOccupied(true);
     }
 
     @Test

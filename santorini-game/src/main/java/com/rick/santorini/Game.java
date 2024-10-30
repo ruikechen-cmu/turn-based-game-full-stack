@@ -56,7 +56,7 @@ public class Game {
     private void setInitialWorkerPosition(Player player, int workerIndex, int row, int col) {
         Worker worker = new Worker(player, row, col);
         player.addWorker(worker, workerIndex);
-        grid.getCell(row, col).setWorker(worker);
+        grid.getCell(row, col).setOccupied(true);
     }
 
     /**

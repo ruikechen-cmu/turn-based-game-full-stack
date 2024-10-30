@@ -36,9 +36,12 @@ public class Grid {
             System.out.println("Invalid move. Target cell is occupied, too far, or height difference is too high.");
             return;
         }
-        cells[worker.getRow()][worker.getCol()].removeWorker();
+        // Mark the current cell as unoccupied
+        cells[worker.getRow()][worker.getCol()].setOccupied(false);
+
+        // Move the worker and mark the new cell as occupied
         worker.setPosition(newRow, newCol);
-        cells[newRow][newCol].setWorker(worker);
+        cells[newRow][newCol].setOccupied(true);
     }
 
     /**
@@ -86,7 +89,7 @@ public class Grid {
         int currentCol = worker.getCol();
         if (!worker.getPlayer().equals(currentPlayer)) return false;
         if (Math.abs(newRow - currentRow) > 1 || Math.abs(newCol - currentCol) > 1) return false;
-        if (cells[newRow][newCol].getWorker() != null) return false;
+        if (cells[newRow][newCol].isOccupied()) return false;
         if (cells[newRow][newCol].hasDome()) return false;
         if (cells[newRow][newCol].getTowerHeight() - cells[currentRow][currentCol].getTowerHeight() > 1) return false;
         return true;
@@ -108,7 +111,7 @@ public class Grid {
         if (buildRow == currentRow && buildCol == currentCol) return false;
         if (Math.abs(buildRow - currentRow) > 1 || Math.abs(buildCol - currentCol) > 1) return false;
         Cell targetCell = cells[buildRow][buildCol];
-        if (targetCell.getWorker() != null || targetCell.hasDome()) return false;
+        if (targetCell.isOccupied() || targetCell.hasDome()) return false;
         if (targetCell.getTowerHeight() >= 4) return false;
         return true;
     }
@@ -124,26 +127,4 @@ public class Grid {
         return cells[row][col];
     }
 
-    /**
-     * Returns a string representation of the grid.
-     *
-     * @return A string representation showing the current state of the grid.
-     */
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 5; j++) {
-                if (cells[i][j].getWorker() != null) {
-                    sb.append("P ");
-                } else if (cells[i][j].getTowerHeight() > 0) {
-                    sb.append(cells[i][j].getTowerHeight()).append(" ");
-                } else {
-                    sb.append("0 ");
-                }
-            }
-            sb.append("\n");
-        }
-        return sb.toString();
-    }
 }
