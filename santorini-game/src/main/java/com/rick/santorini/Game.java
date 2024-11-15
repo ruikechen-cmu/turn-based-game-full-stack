@@ -11,6 +11,7 @@ public class Game {
     private Player currentPlayer;
     private boolean isGameOver;
     private Player winner;
+    private String currentAction;
 
     /**
      * Constructs a new Game instance with two players and initializes the grid.
@@ -26,6 +27,7 @@ public class Game {
         this.grid = new Grid();
         this.isGameOver = false;
         this.winner = null;
+        this.currentAction = "move";
     }
 
     /**
@@ -59,6 +61,11 @@ public class Game {
         grid.getCell(row, col).setOccupied(true);
     }
 
+    private boolean isCurrentAction(String action) {
+        return currentAction.equals(action);
+    }
+    
+
     /**
      * Attempts to move the specified worker of the current player to a new position.
      *
@@ -70,9 +77,17 @@ public class Game {
     public boolean moveWorker(int workerIndex, int newRow, int newCol) {
         if (isGameOver) return false;
 
+        if (!isCurrentAction("move")) {
+            System.out.println("Invalid action: You must move before building!");
+            return false;
+        }
+
         Worker worker = currentPlayer.getWorkers()[workerIndex];
         if (grid.isValidMove(currentPlayer, worker, newRow, newCol)) {
             grid.moveWorker(currentPlayer, worker, newRow, newCol);
+
+            // After a successful move, switch to the "build" action
+        currentAction = "build";
 
             // Check victory condition after moving
             if (checkVictory()) {
@@ -94,9 +109,18 @@ public class Game {
     public boolean build(int workerIndex, int buildRow, int buildCol) {
         if (isGameOver) return false;
 
+        if (!isCurrentAction("build")) {
+            System.out.println("Invalid action: You must build after moving!");
+            return false;
+        }
+
         Worker worker = currentPlayer.getWorkers()[workerIndex];
         if (grid.isValidBuild(currentPlayer, worker, buildRow, buildCol)) {
             grid.build(currentPlayer, worker, buildRow, buildCol);
+
+            // After a successful build, reset the action for the next player
+        currentAction = "none"; // Prevent further actions until the next turn
+
             return true;
         }
         return false;
@@ -108,6 +132,7 @@ public class Game {
     public void switchPlayer() {
         if (!isGameOver) {
             currentPlayer = (currentPlayer == player1) ? player2 : player1;
+            currentAction = "move"; // New turn starts with "move"
         }
     }
 
@@ -160,5 +185,22 @@ public class Game {
      */
     public Player getCurrentPlayer() {
         return currentPlayer;
+    }
+
+    public void runTurn(int workerIndex, int newRow, int newCol, int buildRow, int buildCol) {
+        // Move the worker
+        moveWorker(workerIndex, newRow, newCol);
+
+        // Build a structure
+        build(workerIndex, buildRow, buildCol);
+
+        // Check for win condition
+        if (checkVictory()) {
+            System.out.println("Game over! Player " + getCurrentPlayer().getName() + " wins!");
+            return;
+        }
+
+        // Switch to the next player
+        switchPlayer();
     }
 }
