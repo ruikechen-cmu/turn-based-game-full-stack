@@ -203,4 +203,9 @@ public class Game {
         // Switch to the next player
         switchPlayer();
     }
+
+
+    public Grid getGrid() {
+        return grid;
+    }
 }

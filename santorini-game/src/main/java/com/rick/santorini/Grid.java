@@ -127,4 +127,12 @@ public class Grid {
         return cells[row][col];
     }
 
+    public int getRows() {
+        return cells.length;
+    }
+    
+    public int getCols() {
+        return cells[0].length;
+    }
+    
 }
