@@ -208,4 +208,9 @@ public class Game {
     public Grid getGrid() {
         return grid;
     }
+
+    public GameState getGameState() {
+        return new GameState(grid, currentPlayer, currentAction, isGameOver, winner);
+    }
+    
 }

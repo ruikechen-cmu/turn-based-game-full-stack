@@ -23,7 +23,7 @@ public class SantoriniApp extends NanoHTTPD {
 
         try {
             if (Method.GET.equals(method) && "/game-state".equals(uri)) {
-                return newFixedLengthResponse(Response.Status.OK, "application/json", getGameStateJson());
+                return newFixedLengthResponse(Response.Status.OK, "application/json", game.getGameState().toJson());
             } else if (Method.POST.equals(method) && "/move".equals(uri)) {
                 return handleMove(session);
             } else if (Method.POST.equals(method) && "/build".equals(uri)) {
@@ -39,33 +39,6 @@ public class SantoriniApp extends NanoHTTPD {
         return newFixedLengthResponse(Response.Status.NOT_FOUND, "application/json", "{\"error\":\"Not Found\"}");
     }
 
-    private String getGameStateJson() {
-        StringBuilder json = new StringBuilder();
-        json.append("{");
-        json.append("\"board\":").append(gridToJson()).append(",");
-        json.append("\"currentPlayer\":\"").append(game.getCurrentPlayer().getName()).append("\",");
-        json.append("\"isGameOver\":").append(game.isGameOver()).append(",");
-        json.append("\"winner\":").append(game.getWinner() != null ? "\"" + game.getWinner().getName() + "\"" : "null");
-        json.append("}");
-        return json.toString();
-    }
-
-    private String gridToJson() {
-        StringBuilder json = new StringBuilder();
-        json.append("[");
-        for (int i = 0; i < game.getGrid().getRows(); i++) {
-            json.append("[");
-            for (int j = 0; j < game.getGrid().getCols(); j++) {
-                json.append("\"").append(game.getGrid().getCell(i, j).toString()).append("\"");
-                if (j < game.getGrid().getCols() - 1) json.append(",");
-            }
-            json.append("]");
-            if (i < game.getGrid().getRows() - 1) json.append(",");
-        }
-        json.append("]");
-        return json.toString();
-    }
-
     private Response handleMove(IHTTPSession session) {
         try {
             session.parseBody(new HashMap<>());
@@ -78,7 +51,7 @@ public class SantoriniApp extends NanoHTTPD {
 
             boolean success = game.moveWorker(workerIndex, newRow, newCol);
             if (success) {
-                return newFixedLengthResponse(Response.Status.OK, "application/json", getGameStateJson());
+                return newFixedLengthResponse(Response.Status.OK, "application/json", game.getGameState().toJson());
             } else {
                 return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", "{\"error\":\"Invalid move\"}");
             }
@@ -100,7 +73,7 @@ public class SantoriniApp extends NanoHTTPD {
 
             boolean success = game.build(workerIndex, buildRow, buildCol);
             if (success) {
-                return newFixedLengthResponse(Response.Status.OK, "application/json", getGameStateJson());
+                return newFixedLengthResponse(Response.Status.OK, "application/json", game.getGameState().toJson());
             } else {
                 return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", "{\"error\":\"Invalid build\"}");
             }
@@ -112,7 +85,7 @@ public class SantoriniApp extends NanoHTTPD {
 
     private Response resetGame() {
         this.game = new Game(new Player("Player 1"), new Player("Player 2"));
-        return newFixedLengthResponse(Response.Status.OK, "application/json", getGameStateJson());
+        return newFixedLengthResponse(Response.Status.OK, "application/json", game.getGameState().toJson());
     }
 
     private Map<String, String> parseJson(String body) {
