@@ -1,10 +1,12 @@
 package com.rick.santorini;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GameState {
-    private List<List<String>> board;  // 保存网格状态
+    private List<List<Map<String, Object>>> board;  // 保存网格状态
     private String currentPlayer;      // 当前玩家
     private String currentAction;      // 当前操作 ("move" 或 "build")
     private boolean isGameOver;        // 游戏是否结束
@@ -21,17 +23,23 @@ public class GameState {
     /**
      * 根据 Grid 对象生成当前网格状态的二维字符串列表。
      */
-    private List<List<String>> generateBoard(Grid grid) {
-        List<List<String>> boardState = new ArrayList<>();
-        for (int i = 0; i < grid.getRows(); i++) {
-            List<String> row = new ArrayList<>();
-            for (int j = 0; j < grid.getCols(); j++) {
-                row.add(grid.getCell(i, j).toString());
-            }
-            boardState.add(row);
+    private List<List<Map<String, Object>>> generateBoard(Grid grid) {
+    List<List<Map<String, Object>>> boardState = new ArrayList<>();
+    for (int i = 0; i < grid.getRows(); i++) {
+        List<Map<String, Object>> row = new ArrayList<>();
+        for (int j = 0; j < grid.getCols(); j++) {
+            Cell cell = grid.getCell(i, j);
+            Map<String, Object> cellState = new HashMap<>();
+            cellState.put("towerHeight", cell.getTowerHeight());
+            cellState.put("hasDome", cell.hasDome());
+            cellState.put("isOccupied", cell.isOccupied());
+            row.add(cellState);
         }
-        return boardState;
+        boardState.add(row);
     }
+    return boardState;
+}
+
 
     /**
      * 将 GameState 序列化为 JSON 格式字符串。
@@ -56,9 +64,24 @@ public class GameState {
         json.append("[");
         for (int i = 0; i < board.size(); i++) {
             json.append("[");
-            List<String> row = board.get(i);
+            List<Map<String, Object>> row = board.get(i);
             for (int j = 0; j < row.size(); j++) {
-                json.append("\"").append(row.get(j)).append("\"");
+                Map<String, Object> cell = row.get(j);
+                json.append("{");
+                int k = 0;
+                for (Map.Entry<String, Object> entry : cell.entrySet()) {
+                    json.append("\"").append(entry.getKey()).append("\":");
+                    if (entry.getValue() instanceof String) {
+                        json.append("\"").append(entry.getValue()).append("\"");
+                    } else {
+                        json.append(entry.getValue());
+                    }
+                    if (k < cell.size() - 1) {
+                        json.append(",");
+                    }
+                    k++;
+                }
+                json.append("}");
                 if (j < row.size() - 1) {
                     json.append(",");
                 }
@@ -71,4 +94,5 @@ public class GameState {
         json.append("]");
         return json.toString();
     }
+    
 }

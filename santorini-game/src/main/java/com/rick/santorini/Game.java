@@ -31,23 +31,6 @@ public class Game {
     }
 
     /**
-     * Sets the initial positions of players' workers on the grid.
-     *
-     * @param player1Positions An array of coordinates for Player 1's workers.
-     *        The first two elements represent the coordinates (row, col) of the first worker,
-     *        and the next two elements represent the coordinates of the second worker.
-     * @param player2Positions An array of coordinates for Player 2's workers.
-     *        The first two elements represent the coordinates (row, col) of the first worker,
-     *        and the next two elements represent the coordinates of the second worker.
-     */
-    public void initPlayers(int[] player1Positions, int[] player2Positions) {
-        setInitialWorkerPosition(player1, 0, player1Positions[0], player1Positions[1]);
-        setInitialWorkerPosition(player1, 1, player1Positions[2], player1Positions[3]);
-        setInitialWorkerPosition(player2, 0, player2Positions[0], player2Positions[1]);
-        setInitialWorkerPosition(player2, 1, player2Positions[2], player2Positions[3]);
-    }
-
-    /**
      * Sets the initial position of a worker on the grid.
      *
      * @param player The player to which the worker belongs.
@@ -65,6 +48,29 @@ public class Game {
         return currentAction.equals(action);
     }
     
+    /**
+ * Places a worker for the current player on the specified grid position.
+ *
+ * @param workerIndex The index of the worker to place (0 or 1).
+ * @param row The row position for the worker.
+ * @param col The column position for the worker.
+ * @return true if the worker is successfully placed; false otherwise.
+ */
+public boolean placeWorker(int workerIndex, int row, int col) {
+    if (row < 0 || row >= grid.getRows() || col < 0 || col >= grid.getCols()) {
+        return false; // 检查是否在网格范围内
+    }
+
+    // 设置工人的初始位置
+    setInitialWorkerPosition(currentPlayer, workerIndex, row, col);
+
+    // 检查是否需要切换玩家 (e.g., 两个工人都已放置)
+    if (currentPlayer.getWorkers()[0] != null && currentPlayer.getWorkers()[1] != null) {
+        switchPlayer();
+    }
+
+    return true;
+}
 
     /**
      * Attempts to move the specified worker of the current player to a new position.

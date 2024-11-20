@@ -3,25 +3,43 @@ import GameHeader from "./components/GameHeader";
 import GameGrid from "./components/GameGrid";
 import ActionPanel from "./components/ActionPanel";
 import { fetchGameState } from "./api";
-import { GameState } from "./types/GameTypes"; // 引入类型
+import { GameState } from "./types/GameTypes";
 
 const App: React.FC = () => {
-  // 为 gameState 添加类型注解
   const [gameState, setGameState] = useState<GameState | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const loadGameState = async () => {
-      const state = await fetchGameState(); // 假设 fetchGameState 返回 GameState 类型
-      setGameState(state);
+      try {
+        const state = await fetchGameState();
+        setGameState(state);
+      } catch (error) {
+        console.error("Failed to fetch game state", error);
+      } finally {
+        setLoading(false);
+      }
     };
     loadGameState();
   }, []);
 
+  const handleGameStateUpdate = (newState: GameState) => {
+    setGameState(newState);
+  };
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!gameState) {
+    return <div>Error loading game state</div>;
+  }
+
   return (
     <div>
       <GameHeader gameState={gameState} />
-      <GameGrid gameState={gameState} onAction={setGameState} />
-      <ActionPanel gameState={gameState} onAction={setGameState} />
+      <GameGrid gameState={gameState} onAction={handleGameStateUpdate} />
+      <ActionPanel gameState={gameState} onAction={handleGameStateUpdate} />
     </div>
   );
 };
