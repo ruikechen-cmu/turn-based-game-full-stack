@@ -8,3 +8,4 @@ com/rick/santorini/Worker.class
 com/rick/santorini/Cell.class
 com/rick/santorini/GameState.class
 com/rick/santorini/Tower.class
+com/rick/santorini/Position.class

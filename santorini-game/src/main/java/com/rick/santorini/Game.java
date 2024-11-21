@@ -27,10 +27,15 @@ public class Game {
         this.grid = new Grid();
         this.isGameOver = false;
         this.winner = null;
-        this.currentAction = "move";
+        this.currentAction = "place-worker";
     }
 
-    /**
+    private boolean isCurrentAction(String action) {
+        return currentAction.equals(action);
+    }
+    
+
+        /**
      * Sets the initial position of a worker on the grid.
      *
      * @param player The player to which the worker belongs.
@@ -39,38 +44,49 @@ public class Game {
      * @param col The column position of the worker.
      */
     private void setInitialWorkerPosition(Player player, int workerIndex, int row, int col) {
+        // 创建一个新的工人对象
         Worker worker = new Worker(player, row, col);
-        player.addWorker(worker, workerIndex);
-        grid.getCell(row, col).setOccupied(true);
-    }
 
-    private boolean isCurrentAction(String action) {
-        return currentAction.equals(action);
+        // 将工人添加到玩家的工人数组中
+        player.addWorker(worker, workerIndex);
+
+        // 更新棋盘的状态，标记单元格为占用
+        grid.getCell(row, col).setOccupied(true);
+
+        System.out.println("Worker placed for Player " + player.getName() + " at (" + row + ", " + col + ")");
+        }
+
+    
+    public boolean placeWorker(int workerIndex, int row, int col) {
+        if (!isCurrentAction("place-worker")) {
+            System.out.println("Invalid action: You must place workers first!");
+            return false;
+        }
+    
+        // 检查目标位置是否合法
+        if (row < 0 || row >= grid.getRows() || col < 0 || col >= grid.getCols()) {
+            System.out.println("Invalid position: Out of bounds");
+            return false;
+        }
+    
+        if (grid.getCell(row, col).isOccupied()) {
+            System.out.println("Invalid position: Cell already occupied");
+            return false;
+        }
+    
+        // 设置工人的初始位置
+        setInitialWorkerPosition(currentPlayer, workerIndex, row, col);
+    
+        // 检查当前玩家是否已完成工人放置
+        Worker[] workers = currentPlayer.getWorkers();
+        if (workers[0] != null && workers[1] != null) {
+            // 当前玩家已放置两个工人，切换到下一个玩家或切换阶段
+            switchPlayer();
+        }
+    
+        return true;
     }
     
-    /**
- * Places a worker for the current player on the specified grid position.
- *
- * @param workerIndex The index of the worker to place (0 or 1).
- * @param row The row position for the worker.
- * @param col The column position for the worker.
- * @return true if the worker is successfully placed; false otherwise.
- */
-public boolean placeWorker(int workerIndex, int row, int col) {
-    if (row < 0 || row >= grid.getRows() || col < 0 || col >= grid.getCols()) {
-        return false; // 检查是否在网格范围内
-    }
-
-    // 设置工人的初始位置
-    setInitialWorkerPosition(currentPlayer, workerIndex, row, col);
-
-    // 检查是否需要切换玩家 (e.g., 两个工人都已放置)
-    if (currentPlayer.getWorkers()[0] != null && currentPlayer.getWorkers()[1] != null) {
-        switchPlayer();
-    }
-
-    return true;
-}
 
     /**
      * Attempts to move the specified worker of the current player to a new position.
@@ -132,15 +148,28 @@ public boolean placeWorker(int workerIndex, int row, int col) {
         return false;
     }
 
-    /**
-     * Switches the turn to the next player if the game is not over.
-     */
-    public void switchPlayer() {
-        if (!isGameOver) {
+/**
+ * Switches the turn to the next player if the game is not over.
+ */
+public void switchPlayer() {
+    if (!isGameOver) {
+        if (currentAction.equals("place-worker")) {
+            // Place-worker 阶段只切换玩家，不修改 currentAction
             currentPlayer = (currentPlayer == player1) ? player2 : player1;
-            currentAction = "move"; // New turn starts with "move"
+
+            // 检查是否所有工人都已放置
+            if (player1.getWorkers()[0] != null && player1.getWorkers()[1] != null &&
+                player2.getWorkers()[0] != null && player2.getWorkers()[1] != null) {
+                currentAction = "move"; // 所有工人放置完毕后切换到 "move"
+            }
+        } else {
+            // 非 place-worker 阶段，切换玩家并设置动作为 "move"
+            currentPlayer = (currentPlayer == player1) ? player2 : player1;
+            currentAction = "move";
         }
     }
+}
+
 
     /**
      * Checks if the current player has won by moving to the third level of a tower.

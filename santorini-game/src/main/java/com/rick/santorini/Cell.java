@@ -7,6 +7,9 @@ package com.rick.santorini;
 public class Cell {
     private Tower tower; // The tower associated with this cell
     private boolean isOccupied; // Indicates if the cell is occupied by a worker
+    private Worker worker;
+    private int row;
+    private int col;
 
     /**
      * Constructs a new Cell with an empty tower and no worker.
@@ -14,11 +17,42 @@ public class Cell {
      * @param row The row position of the cell in the grid.
      * @param col The column position of the cell in the grid.
      */
-    public Cell(int row, int col) {
+    public Cell() {
         this.tower = new Tower(); // Initialize with an empty tower
         this.isOccupied = false; // Initially unoccupied
+        this.worker=null;
     }
 
+    public Cell(int row, int col, String state, int height) {
+        this.tower = new Tower();
+        for (int i = 0; i < height; i++) {
+            this.tower.addBlock(); // Build the tower to the specified height
+        }
+        if ("DOME".equals(state)) {
+            this.tower.addDome();
+        }
+        this.isOccupied = "WORKER_A".equals(state) || "WORKER_B".equals(state);
+        this.worker = null; // You can set a specific worker if needed later
+    }
+
+
+    /**
+     * Gets the row position of the cell.
+     *
+     * @return The row position of the cell.
+     */
+    public int getRow() {
+        return row;
+    }
+
+    /**
+     * Gets the column position of the cell.
+     *
+     * @return The column position of the cell.
+     */
+    public int getCol() {
+        return col;
+    }
     /**
      * Checks if the cell is occupied by a worker.
      *
@@ -81,7 +115,41 @@ public class Cell {
     public boolean hasDome() {
         return tower.hasDome();
     }
+/**
+     * Sets the worker occupying this cell.
+     *
+     * @param worker The worker to occupy this cell.
+     */
+    public void setWorker(Worker worker) {
+        this.worker = worker;
+        this.isOccupied = (worker != null); // Update occupation status
+    }
 
+    /**
+     * Gets the worker occupying this cell, if any.
+     *
+     * @return The worker in this cell, or null if unoccupied.
+     */
+    public Worker getWorker() {
+        return worker;
+    }
+
+    /**
+     * Returns the state of the cell in the format required by the GameState for the frontend.
+     *
+     * @return A string representing the cell state ("EMPTY", "WORKER_A", "WORKER_B", "TOWER", "DOME").
+     */
+    public String getState() {
+        if (hasDome()) {
+            return "DOME";
+        } else if (isOccupied) {
+            return (worker.getPlayer().getName().equals("Player 1")) ? "WORKER_A" : "WORKER_B";
+        } else if (getTowerHeight() > 0) {
+            return "TOWER";
+        } else {
+            return "EMPTY";
+        }
+    }
     /**
      * Provides a string representation of the cell for debugging purposes.
      *
