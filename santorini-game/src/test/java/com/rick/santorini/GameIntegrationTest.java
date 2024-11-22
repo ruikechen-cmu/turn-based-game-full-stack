@@ -85,8 +85,8 @@ public void testGameSequence_Player1WinsByReachingLevel3At_2_2() {
     @Test
     public void testGameSequence_Player2Turn() {
         // Player 1 moves and builds
-        game.moveWorker(0, 0, 1);
-        game.build(0, 0, 2);
+        assertTrue(game.moveWorker(0, 0, 1));
+        assertTrue(game.build(0, 0, 2));
         
         // Switch to Player 2
         // Player 2 moves to (4,3) and builds at (3,4)

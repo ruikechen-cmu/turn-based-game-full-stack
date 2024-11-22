@@ -8,6 +8,7 @@ public class Worker {
     private int row;
     private int col;
     private Player player;
+    private int index;
 
     /**
      * Constructs a new Worker with a specified player and initial position.
@@ -16,10 +17,15 @@ public class Worker {
      * @param row The initial row position of the worker.
      * @param col The initial column position of the worker.
      */
-    public Worker(Player player, int row, int col) {
+    public Worker(Player player, int index, int row, int col) {
         this.player = player;
         this.row = row;
         this.col = col;
+        this.index = index;
+    }
+
+    public int getIndex(){
+        return index;
     }
 
     /**

@@ -148,10 +148,11 @@ public class Cell {
         if (hasDome()) {
             return "DOME";
         } else if (isOccupied) {
-            if (worker == null) {
-                return "EMPTY"; // 如果没有工人，状态应为 "EMPTY"
+            if (worker != null && worker.getPlayer() != null) {
+                String playerState = worker.getPlayer().getName().equals("Player 1") ? "WORKER_A" : "WORKER_B";
+                return playerState + "_" + worker.getIndex(); // 显示玩家和工人索引
             }
-            return (worker.getPlayer().getName().equals("Player 1")) ? "WORKER_A" : "WORKER_B";
+            return "EMPTY";
         } else if (getTowerHeight() > 0) {
             return "TOWER";
         } else {

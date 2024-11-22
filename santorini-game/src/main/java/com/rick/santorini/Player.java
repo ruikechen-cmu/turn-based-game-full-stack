@@ -34,6 +34,7 @@ public class Player {
      * @param index The index (0 or 1) to specify which worker to add.
      */
     public void addWorker(Worker worker, int index) {
+        worker = new Worker(this, index, worker.getRow(), worker.getCol()); 
         workers[index] = worker;
     }
 

@@ -13,7 +13,7 @@ public class UnitTest {
     public void setup() {
         grid = new Grid();
         player = new Player("Player A");
-        worker1 = new Worker(player, 0, 0);
+        worker1 = new Worker(player,0, 0, 0);
 
         // Place worker1 and worker2 on the grid
         grid.getCell(0, 0).setOccupied(true);

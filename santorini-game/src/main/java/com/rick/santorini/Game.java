@@ -45,7 +45,7 @@ public class Game {
      */
     private void setInitialWorkerPosition(Player player, int workerIndex, int row, int col) {
         // 创建一个新的工人对象
-        Worker worker = new Worker(player, row, col);
+        Worker worker = new Worker(player, workerIndex, row, col);
 
         // 将工人添加到玩家的工人数组中
         player.addWorker(worker, workerIndex);

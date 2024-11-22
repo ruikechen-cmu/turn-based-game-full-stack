@@ -1,25 +1,23 @@
 import React from "react";
-import { GameState } from "../types/GameTypes";
 
-interface Props {
-  gameState: GameState | null;
+interface GameHeaderProps {
+  currentPlayer: "A" | "B";
+  winner: "A" | "B" | null;
+  nextAction?: "move" | "build" | "place"; // 可选，表示游戏的下一步
 }
 
-const GameHeader: React.FC<Props> = ({ gameState }) => {
-  if (!gameState) {
-    return (
-      <div className="loading">
-        <p>Loading game state... Please wait!</p>
-      </div>
-    );
-  }
-
+const GameHeader: React.FC<GameHeaderProps> = ({ currentPlayer, winner, nextAction }) => {
   return (
-    <header className="game-header">
-      <h1 className="game-title">Santorini Game</h1>
-      <p>Current Player: {gameState.currentPlayer}</p>
-      {gameState.winner && <p>Winner: {gameState.winner}</p>}
-    </header>
+    <div className="game-header">
+      {winner ? (
+        <h1>Winner: Player {winner}</h1>
+      ) : (
+        <>
+          <h1>Current Player: Player {currentPlayer}</h1>
+          {nextAction && <h2>Next Action: {nextAction.toUpperCase()}</h2>}
+        </>
+      )}
+    </div>
   );
 };
 
