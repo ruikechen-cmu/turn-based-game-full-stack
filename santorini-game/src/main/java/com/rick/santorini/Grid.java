@@ -37,10 +37,12 @@ public class Grid {
             return;
         }
         // Mark the current cell as unoccupied
+        cells[worker.getRow()][worker.getCol()].setWorker(null);
         cells[worker.getRow()][worker.getCol()].setOccupied(false);
 
         // Move the worker and mark the new cell as occupied
         worker.setPosition(newRow, newCol);
+        cells[newRow][newCol].setWorker(worker);
         cells[newRow][newCol].setOccupied(true);
     }
 
@@ -52,16 +54,16 @@ public class Grid {
      * @param row The row of the target build location.
      * @param col The column of the target build location.
      */
-    public void build(Player currentPlayer, Worker worker, int row, int col) {
+    public void build(Player currentPlayer, Worker worker, int buildRow, int buildCol) {
         if (!worker.getPlayer().equals(currentPlayer)) {
             System.out.println("You cannot build with this worker. It doesn't belong to you.");
             return;
         }
-        if (!isValidBuild(currentPlayer, worker, row, col)) {
+        if (!isValidBuild(currentPlayer, worker, buildRow, buildCol)) {
             System.out.println("Invalid build. Target cell is occupied, too far, or already has a dome.");
             return;
         }
-        Cell targetCell = cells[row][col];
+        Cell targetCell = cells[buildRow][buildCol];
         if (targetCell.getTowerHeight() == 3) {
             if (targetCell.canBuildDome()) {
                 targetCell.buildDome();

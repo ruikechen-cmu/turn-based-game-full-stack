@@ -8,6 +8,7 @@ public class GameState {
     private String currentPlayer;      // 当前玩家 ("A" 或 "B")
     private List<Position> validMoves; // 当前玩家的有效移动位置
     private List<Position> validBuilds; // 当前玩家的有效建造位置
+    private String currentAction;
     private String winner;             // 胜利者（"A", "B" 或 null）
 
     public GameState(Grid grid, Player currentPlayer, String currentAction, boolean isGameOver, Player winner) {
@@ -16,6 +17,7 @@ public class GameState {
         this.winner = winner == null ? null : (winner.getName().equals("Player 1") ? "A" : "B");
         this.validMoves = currentAction.equals("move") ? generateValidMoves(grid, currentPlayer) : new ArrayList<>();
         this.validBuilds = currentAction.equals("build") ? generateValidBuilds(grid, currentPlayer) : new ArrayList<>();
+        this.currentAction= currentAction;
     }
 
     /**
@@ -26,6 +28,7 @@ public class GameState {
         json.append("{");
         json.append("\"grid\":").append(gridToJson()).append(",");
         json.append("\"currentPlayer\":\"").append(currentPlayer).append("\",");
+        json.append("\"currentAction\":\"").append(currentAction).append("\",");
         json.append("\"validMoves\":").append(validMovesToJson()).append(",");
         json.append("\"validBuilds\":").append(validBuildsToJson()).append(",");
         json.append("\"winner\":").append(winner != null ? "\"" + winner + "\"" : "null");
@@ -41,40 +44,31 @@ public class GameState {
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
                 Cell cell = grid.getCell(i, j);
-
-                // 动态获取状态
-                String state = getCellState(cell);
-
-                result[i][j] = new Cell(
-                    i,
-                    j,
-                    state,
-                    cell.getTowerHeight()
-                );
+                result[i][j] = cell; // 直接引用 Grid 的单元格
             }
         }
         return result;
     }
 
-    /**
-     * 获取单元格的状态。
-     */
-    private String getCellState(Cell cell) {
-        if (cell.hasDome()) {
-            return "DOME";
-        } else if (cell.isOccupied()) {
-            Worker worker = cell.getWorker();
-            if (worker != null && worker.getPlayer() != null) {
-                return worker.getPlayer().getName().equals("Player 1") ? "WORKER_A" : "WORKER_B";
-            } else {
-                return "EMPTY"; // 防止未正确设置工人时出现空指针异常
-            }
-        } else if (cell.getTowerHeight() > 0) {
-            return "TOWER";
-        } else {
-            return "EMPTY";
-        }
-    }
+    // /**
+    //  * 获取单元格的状态。
+    //  */
+    // private String getCellState(Cell cell) {
+    //     if (cell.hasDome()) {
+    //         return "DOME";
+    //     } else if (cell.isOccupied()) {
+    //         Worker worker = cell.getWorker();
+    //         if (worker != null && worker.getPlayer() != null) {
+    //             return worker.getPlayer().getName().equals("Player 1") ? "WORKER_A" : "WORKER_B";
+    //         } else {
+    //             return "EMPTY"; // 防止未正确设置工人时出现空指针异常
+    //         }
+    //     } else if (cell.getTowerHeight() > 0) {
+    //         return "TOWER";
+    //     } else {
+    //         return "EMPTY";
+    //     }
+    // }
 
     /**
      * 计算有效移动位置。
@@ -91,8 +85,10 @@ public class GameState {
                     if (i == 0 && j == 0) continue;
                     int newRow = row + i;
                     int newCol = col + j;
-                    if (grid.isValidMove(currentPlayer, worker, newRow, newCol)) {
-                        moves.add(new Position(newRow, newCol));
+                    if (newRow >= 0 && newRow < grid.getRows() && newCol >= 0 && newCol < grid.getCols()) {
+                        if (grid.isValidMove(currentPlayer, worker, newRow, newCol)) {
+                            moves.add(new Position(newRow, newCol));
+                        }
                     }
                 }
             }
@@ -115,8 +111,10 @@ public class GameState {
                     if (i == 0 && j == 0) continue;
                     int buildRow = row + i;
                     int buildCol = col + j;
-                    if (grid.isValidBuild(currentPlayer, worker, buildRow, buildCol)) {
-                        builds.add(new Position(buildRow, buildCol));
+                    if (buildRow >= 0 && buildRow < grid.getRows() &&
+                    buildCol >= 0 && buildCol < grid.getCols() &&
+                    grid.isValidBuild(currentPlayer, worker, buildRow, buildCol)) {
+                    builds.add(new Position(buildRow, buildCol));
                     }
                 }
             }
@@ -178,4 +176,9 @@ public class GameState {
         json.append("]");
         return json.toString();
     }
+
+    public Cell[][] getGrid() {
+        return this.grid;
+    }
+    
 }

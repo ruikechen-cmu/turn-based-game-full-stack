@@ -24,6 +24,8 @@ public class Cell {
     }
 
     public Cell(int row, int col, String state, int height) {
+        this.row = row;
+        this.col = col;
         this.tower = new Tower();
         for (int i = 0; i < height; i++) {
             this.tower.addBlock(); // Build the tower to the specified height
@@ -69,6 +71,9 @@ public class Cell {
      */
     public void setOccupied(boolean occupied) {
         this.isOccupied = occupied;
+        if (!occupied) {
+            this.worker = null;
+        }
     }
 
     /**
@@ -143,6 +148,9 @@ public class Cell {
         if (hasDome()) {
             return "DOME";
         } else if (isOccupied) {
+            if (worker == null) {
+                return "EMPTY"; // 如果没有工人，状态应为 "EMPTY"
+            }
             return (worker.getPlayer().getName().equals("Player 1")) ? "WORKER_A" : "WORKER_B";
         } else if (getTowerHeight() > 0) {
             return "TOWER";

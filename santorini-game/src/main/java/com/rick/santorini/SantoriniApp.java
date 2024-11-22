@@ -152,20 +152,6 @@ public class SantoriniApp extends NanoHTTPD {
         this.game = new Game(new Player("Player 1"), new Player("Player 2"));
         return newFixedLengthResponse(Response.Status.OK, "application/json", game.getGameState().toJson());
     }
-    
-
-    // private Map<String, String> parseJson(String body) {
-    //     Map<String, String> map = new HashMap<>();
-    //     body = body.trim().substring(1, body.length() - 1);
-    //     String[] pairs = body.split(",");
-    //     for (String pair : pairs) {
-    //         String[] keyValue = pair.split(":");
-    //         String key = keyValue[0].trim().replace("\"", "");
-    //         String value = keyValue[1].trim().replace("\"", "");
-    //         map.put(key, value);
-    //     }
-    //     return map;
-    // }
 
     public static void main(String[] args) {
         try {

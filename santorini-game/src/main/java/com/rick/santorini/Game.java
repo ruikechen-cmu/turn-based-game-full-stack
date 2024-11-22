@@ -51,41 +51,53 @@ public class Game {
         player.addWorker(worker, workerIndex);
 
         // 更新棋盘的状态，标记单元格为占用
+        grid.getCell(row, col).setWorker(worker);
         grid.getCell(row, col).setOccupied(true);
 
         System.out.println("Worker placed for Player " + player.getName() + " at (" + row + ", " + col + ")");
         }
 
     
-    public boolean placeWorker(int workerIndex, int row, int col) {
-        if (!isCurrentAction("place-worker")) {
-            System.out.println("Invalid action: You must place workers first!");
-            return false;
+        public boolean placeWorker(int workerIndex, int row, int col) {
+            if (!isCurrentAction("place-worker")) {
+                System.out.println("Invalid action: You must place workers first!");
+                return false;
+            }
+        
+            // 检查目标位置是否合法
+            if (row < 0 || row >= grid.getRows() || col < 0 || col >= grid.getCols()) {
+                System.out.println("Invalid position: Out of bounds");
+                return false;
+            }
+        
+            if (grid.getCell(row, col).isOccupied()) {
+                System.out.println("Invalid position: Cell already occupied");
+                return false;
+            }
+        
+            // 设置工人的初始位置
+            setInitialWorkerPosition(currentPlayer, workerIndex, row, col);
+        
+            // 检查当前玩家是否已完成所有工人的放置
+            Worker[] workers = currentPlayer.getWorkers();
+            if (workers[0] != null && workers[1] != null) {
+                // 当前玩家已放置两个工人，切换到下一个玩家
+                switchPlayer();
+            } else {
+                // 当前玩家未放置完成，保持不切换
+                System.out.println("Player " + currentPlayer.getName() + " needs to place one more worker.");
+            }
+        
+            // 检查所有玩家是否已完成工人放置
+            if (player1.getWorkers()[0] != null && player1.getWorkers()[1] != null &&
+                player2.getWorkers()[0] != null && player2.getWorkers()[1] != null) {
+                currentAction = "move"; // 所有工人放置完毕后切换到 "move"
+                System.out.println("All workers placed. Transitioning to move phase.");
+            }
+        
+            return true;
         }
-    
-        // 检查目标位置是否合法
-        if (row < 0 || row >= grid.getRows() || col < 0 || col >= grid.getCols()) {
-            System.out.println("Invalid position: Out of bounds");
-            return false;
-        }
-    
-        if (grid.getCell(row, col).isOccupied()) {
-            System.out.println("Invalid position: Cell already occupied");
-            return false;
-        }
-    
-        // 设置工人的初始位置
-        setInitialWorkerPosition(currentPlayer, workerIndex, row, col);
-    
-        // 检查当前玩家是否已完成工人放置
-        Worker[] workers = currentPlayer.getWorkers();
-        if (workers[0] != null && workers[1] != null) {
-            // 当前玩家已放置两个工人，切换到下一个玩家或切换阶段
-            switchPlayer();
-        }
-    
-        return true;
-    }
+        
     
 
     /**
@@ -141,8 +153,8 @@ public class Game {
             grid.build(currentPlayer, worker, buildRow, buildCol);
 
             // After a successful build, reset the action for the next player
-        currentAction = "none"; // Prevent further actions until the next turn
-
+        //currentAction = "none"; // Prevent further actions until the next turn
+            switchPlayer();
             return true;
         }
         return false;
@@ -154,22 +166,16 @@ public class Game {
 public void switchPlayer() {
     if (!isGameOver) {
         if (currentAction.equals("place-worker")) {
-            // Place-worker 阶段只切换玩家，不修改 currentAction
+            // Place-worker 阶段只切换玩家
             currentPlayer = (currentPlayer == player1) ? player2 : player1;
-
-            // 检查是否所有工人都已放置
-            if (player1.getWorkers()[0] != null && player1.getWorkers()[1] != null &&
-                player2.getWorkers()[0] != null && player2.getWorkers()[1] != null) {
-                currentAction = "move"; // 所有工人放置完毕后切换到 "move"
-            }
+            System.out.println("Switched to " + currentPlayer.getName() + " for worker placement.");
         } else {
-            // 非 place-worker 阶段，切换玩家并设置动作为 "move"
+            // 非 place-worker 阶段切换玩家并设置动作为 "move"
             currentPlayer = (currentPlayer == player1) ? player2 : player1;
             currentAction = "move";
         }
     }
 }
-
 
     /**
      * Checks if the current player has won by moving to the third level of a tower.
@@ -247,5 +253,11 @@ public void switchPlayer() {
     public GameState getGameState() {
         return new GameState(grid, currentPlayer, currentAction, isGameOver, winner);
     }
+
+    public Object getCurrentAction() {
+        // TODO Auto-generated method stub
+        return currentAction;
+    }
+    
     
 }

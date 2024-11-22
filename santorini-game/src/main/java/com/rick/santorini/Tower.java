@@ -27,6 +27,7 @@ public class Tower {
     public boolean addBlock() {
         if (blocks.size() < 3) {
             blocks.add(new Block());
+            System.out.println("Block added. Current height: " + getHeight());
             return true;
         }
         return false;
