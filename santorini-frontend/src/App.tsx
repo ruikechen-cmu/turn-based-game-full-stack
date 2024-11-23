@@ -4,6 +4,8 @@ import { GameState, PlaceWorkerParams, MoveWorkerParams, BuildParams } from "./t
 import GameGrid from "./components/GameGrid";
 import ActionPanel from "./components/ActionPanel";
 import GameHeader from "./components/GameHeader";
+import Legend from "./Legend";
+import './App.css'; // 导入全局样式
 
 const App: React.FC = () => {
   // 全局状态：游戏状态、加载状态、错误消息
@@ -100,15 +102,19 @@ const App: React.FC = () => {
         grid={gameState.grid}
         validMoves={gameState.validMoves}
         validBuilds={gameState.validBuilds}
+        currentAction={gameState.currentAction}
         onMove={(params) => handleMoveWorker({ ...params, workerIndex })}
         onBuild={(params) => handleBuildTower({ ...params, workerIndex })}
         onPlaceWorker={(params) => handlePlaceWorker({ ...params, workerIndex })}
       />
+      <div className="legend-container">
+        <Legend />
+      </div>
       <ActionPanel 
         onReset={handleResetGame}
-        onSkipAction={() => console.log("Skip action not implemented yet.")}
         nextAction={gameState.currentAction}
         onWorkerIndexChange={handleWorkerIndexChange}
+        currentWorkerIndex={workerIndex}
       />
     </div>
   );

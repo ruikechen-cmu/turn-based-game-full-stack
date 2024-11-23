@@ -13,7 +13,7 @@ const GameHeader: React.FC<GameHeaderProps> = ({ currentPlayer, winner, nextActi
         <h1>Winner: Player {winner}</h1>
       ) : (
         <>
-          <h1>Current Player: Player {currentPlayer}</h1>
+          <h1>Current Player: {currentPlayer}</h1>
           {nextAction && <h2>Next Action: {nextAction.toUpperCase()}</h2>}
         </>
       )}
